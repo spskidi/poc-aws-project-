@@ -87,6 +87,27 @@ From `backend` (with `DATABASE_URL` and `ADMIN_PASSWORD` set):
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
+```
+cd "C:\Users\surya prakash sah\Downloads\poc aws\backend"
+
+# Install/update dependencies (the httpx2 fix is included)
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+# Enter your MySQL password when prompted
+$dbPass = [uri]::EscapeDataString((Read-Host "MySQL password"))
+$env:DATABASE_URL = "mysql+pymysql://ticketdesk_app:${dbPass}@localhost:3306/ticketdesk?charset=utf8mb4"
+$env:TEST_DATABASE_URL = "mysql+pymysql://ticketdesk_app:${dbPass}@localhost:3306/ticketdesk_test?charset=utf8mb4"
+$env:ADMIN_PASSWORD = Read-Host "Choose the admin login password"
+
+# Run the tests
+.\.venv\Scripts\python.exe -m pytest -q
+
+# Start the app
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+```
+
+
 
 Verify:
 
