@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TicketDesk · Support Portal</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar portal-topbar">
+      <div class="topbar-inner">
+        <a href="#overview" class="brand">
+          <span class="brand-mark">TD</span>
+          <span>TicketDesk</span>
+        </a>
+        <nav class="portal-navigation" aria-label="Main navigation">
+          <a href="#overview" class="nav-link active">Overview</a>
+          <a href="#new-ticket" class="nav-link">New ticket</a>
+          <a href="#tickets" class="nav-link">Tickets</a>
+          <a href="#details" class="nav-link">Details</a>
+        </nav>
+        <div class="portal-actions">
+          <a href="/admin/login" class="nav-link">Admin console</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="theme-toggle">Light mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container portal-main">
+      <section id="overview" class="overview-hero" aria-labelledby="overview-title">
+        <div class="overview-copy">
+          <p class="portal-kicker">TICKETDESK SUPPORT</p>
+          <h1 class="overview-title" id="overview-title">Track IT support requests from raise to close</h1>
+          <p>Select a tile to filter the ticket list. Submit a request without an account and use its private tracking code to follow progress.</p>
+        </div>
+        <div class="overview-metrics" aria-label="Ticket overview">
+          <button type="button" class="overview-metric metric-all" data-filter-all aria-pressed="true">
+            <span>All tickets</span><strong id="metric-total">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-status="open" aria-pressed="false">
+            <span>Open</span><strong id="metric-open">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-status="in_progress" aria-pressed="false">
+            <span>In progress</span><strong id="metric-in-progress">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-status="resolved" aria-pressed="false">
+            <span>Resolved</span><strong id="metric-resolved">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-status="closed" aria-pressed="false">
+            <span>Closed</span><strong id="metric-closed">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-priority="critical" aria-pressed="false">
+            <span>Urgent priority</span><strong id="metric-critical">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-priority="high" aria-pressed="false">
+            <span>High priority</span><strong id="metric-high">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-priority="medium" aria-pressed="false">
+            <span>Medium priority</span><strong id="metric-medium">—</strong>
+          </button>
+          <button type="button" class="overview-metric" data-filter-priority="low" aria-pressed="false">
+            <span>Low priority</span><strong id="metric-low">—</strong>
+          </button>
+        </div>
+      </section>
+
+      <div class="portal-dashboard-grid">
+        <section class="card portal-card" id="new-ticket" aria-labelledby="create-ticket-title">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="create-ticket-title">New ticket</h2>
+              <p class="card-hint">Describe the problem so the support team can act on it quickly.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="create-ticket-error" class="alert alert-error hidden" role="alert"></div>
+            <form id="public-ticket-form" class="form-grid">
+              <div class="field">
+                <label for="ticket-title">Title</label>
+                <input id="ticket-title" name="title" class="input" required minlength="3" maxlength="200" placeholder="e.g. Laptop cannot reach the VPN" />
+              </div>
+              <div class="field">
+                <label for="ticket-description">Description</label>
+                <textarea id="ticket-description" name="description" class="textarea" required minlength="5" maxlength="10000" placeholder="What happened, and when did it start?"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="ticket-category">Category</label>
+                  <select id="ticket-category" name="category" class="select">
+                    <option value="hardware">Hardware</option>
+                    <option value="software">Software</option>
+                    <option value="network">Network</option>
+                    <option value="access">Access</option>
+                    <option value="other" selected>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ticket-priority">Priority</label>
+                  <select id="ticket-priority" name="priority" class="select">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Create ticket</button>
+            </form>
+
+            <section id="ticket-created" class="ticket-created hidden" aria-live="polite">
+              <h3>Ticket created</h3>
+              <p>Ticket number: <strong id="created-ticket-key"></strong></p>
+              <p>Save this private tracking code:</p>
+              <code id="created-tracking-code" class="tracking-code"></code>
+            </section>
+          </div>
+        </section>
+
+        <section class="card portal-card" id="tickets" aria-labelledby="tickets-title">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="tickets-title">Tickets</h2>
+              <p class="card-hint">Filter by status, priority, or category.</p>
+            </div>
+            <span class="ticket-count" id="public-ticket-count">Loading…</span>
+          </div>
+          <form id="public-filters-form" class="filters-bar">
+            <label class="sr-only" for="filter-status">Filter by status</label>
+            <select id="filter-status" name="status" class="select">
+              <option value="">All statuses</option>
+              <option value="open">Open</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+            <label class="sr-only" for="filter-priority">Filter by priority</label>
+            <select id="filter-priority" name="priority" class="select">
+              <option value="">All priorities</option>
+              <option value="critical">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <label class="sr-only" for="filter-category">Filter by category</label>
+            <select id="filter-category" name="category" class="select">
+              <option value="">All categories</option>
+              <option value="hardware">Hardware</option>
+              <option value="software">Software</option>
+              <option value="network">Network</option>
+              <option value="access">Access</option>
+              <option value="other">Other</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+            <button type="button" class="btn btn-sm" id="clear-filters-btn">Clear</button>
+          </form>
+          <div id="public-tickets-list" class="public-tickets-list" aria-live="polite">
+            <div class="empty-state">Loading tickets…</div>
+          </div>
+          <div class="public-pagination">
+            <span id="public-pagination-info">—</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-sm" id="public-prev-btn">Previous</button>
+              <button type="button" class="btn btn-sm" id="public-next-btn">Next</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card portal-card details-card" id="details" aria-labelledby="track-ticket-title">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="track-ticket-title">Ticket details</h2>
+            <p class="card-hint">Enter your private tracking code to see the latest status.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="tracking-error" class="alert alert-error hidden" role="alert"></div>
+          <form id="track-ticket-form" class="tracking-form">
+            <div class="field">
+              <label for="tracking-code">Tracking code</label>
+              <input id="tracking-code" name="tracking_code" class="input" required minlength="32" maxlength="64" autocomplete="off" placeholder="Paste your tracking code" />
+            </div>
+            <button type="submit" class="btn btn-primary">Check status</button>
+          </form>
+          <section id="ticket-status" class="ticket-status hidden" aria-live="polite">
+            <div class="ticket-status-heading">
+              <div>
+                <div id="status-ticket-key" class="ticket-key"></div>
+                <h3 id="status-ticket-title"></h3>
+              </div>
+              <div id="status-ticket-badge"></div>
+            </div>
+            <dl class="ticket-status-details">
+              <div><dt>Priority</dt><dd id="status-ticket-priority"></dd></div>
+              <div><dt>Category</dt><dd id="status-ticket-category"></dd></div>
+              <div><dt>Last updated</dt><dd id="status-ticket-updated"></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+    <script src="/assets/public.js"></script>
+  </body>
+</html>

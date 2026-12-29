@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Sign In · TicketDesk</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-card" aria-label="Administrator sign in">
+        <div class="auth-top">
+          <div class="brand" style="justify-content:center; margin-bottom:10px;">
+            <span class="brand-mark">TD</span>
+            <span style="font-size:20px;">TicketDesk</span>
+          </div>
+          <h1 class="page-title">Admin sign in</h1>
+          <p class="page-subtitle">Manage support tickets and update their progress.</p>
+        </div>
+        <div class="auth-body">
+          <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
+          <form id="login-form" class="form-grid">
+            <div class="field">
+              <label for="login-username">Username</label>
+              <input id="login-username" name="username" class="input" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" class="input" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Sign In</button>
+          </form>
+          <p class="muted" style="text-align:center; margin:18px 0 0;"><a href="/">Back to the support portal</a></p>
+        </div>
+      </section>
+    </main>
+    <script src="/assets/app.js"></script>
+    <script src="/assets/login.js"></script>
+  </body>
+</html>

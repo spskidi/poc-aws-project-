@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ticket Detail · TicketDesk</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header id="app-header"></header>
+
+    <main class="container">
+      <div style="margin-bottom:14px;">
+        <a href="/tickets" class="btn btn-ghost btn-sm">← Back to Queue</a>
+      </div>
+
+      <div id="ticket-error" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="ticket-view" class="hidden">
+        <div class="page-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="ticket-key" id="detail-key"></span>
+              <span id="detail-status-badge"></span>
+              <span id="detail-priority-badge"></span>
+            </div>
+            <h1 class="page-title" id="detail-title"></h1>
+          </div>
+          <button type="button" class="btn btn-danger hidden" id="delete-ticket-btn">Delete Ticket</button>
+        </div>
+
+        <div class="detail-grid">
+          <div style="display:grid; gap:20px;">
+            <article class="card">
+              <div class="card-header"><h2 class="card-title">Description</h2></div>
+              <div class="card-body">
+                <p class="ticket-description" id="detail-description"></p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Conversation</h2>
+                <span class="muted" id="comment-count"></span>
+              </div>
+              <div class="card-body">
+                <div id="comments-list" class="comment-list"></div>
+
+                <form id="comment-form" class="form-grid">
+                  <div class="field">
+                    <label for="comment-body">Add Reply</label>
+                    <textarea id="comment-body" name="body" class="textarea" required placeholder="Write an update or reply..."></textarea>
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                    <label class="checkbox-row hidden" id="internal-note-wrap">
+                      <input type="checkbox" id="comment-internal" name="is_internal" />
+                      <span>Internal staff note (hidden from requester)</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary" style="margin-left:auto;">Post Comment</button>
+                  </div>
+                </form>
+              </div>
+            </article>
+          </div>
+
+          <aside style="display:grid; gap:20px;">
+            <section class="card">
+              <div class="card-header"><h2 class="card-title">Details</h2></div>
+              <div class="card-body">
+                <dl class="meta-list">
+                  <div class="meta-item">
+                    <dt>Requester</dt>
+                    <dd id="meta-requester"></dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Assignee</dt>
+                    <dd id="meta-assignee"></dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Category</dt>
+                    <dd id="meta-category"></dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Created</dt>
+                    <dd id="meta-created"></dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Updated</dt>
+                    <dd id="meta-updated"></dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Resolved</dt>
+                    <dd id="meta-resolved"></dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
+            <section class="card hidden" id="staff-controls-card">
+              <div class="card-header"><h2 class="card-title">Workflow</h2></div>
+              <div class="card-body">
+                <form id="staff-update-form" class="form-grid">
+                  <div class="field">
+                    <label for="edit-status">Status</label>
+                    <select id="edit-status" name="status" class="select">
+                      <option value="open">Open</option>
+                      <option value="in_progress">In Progress</option>
+                      <option value="resolved">Resolved</option>
+                      <option value="closed">Closed</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="edit-priority">Priority</label>
+                    <select id="edit-priority" name="priority" class="select">
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                      <option value="critical">Critical</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category" name="category" class="select">
+                      <option value="hardware">Hardware</option>
+                      <option value="software">Software</option>
+                      <option value="network">Network</option>
+                      <option value="access">Access</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="edit-assignee">Assignee</label>
+                    <select id="edit-assignee" name="assignee_id" class="select">
+                      <option value="">Unassigned</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
+                </form>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script src="/assets/app.js"></script>
+    <script src="/assets/ticket.js"></script>
+  </body>
+</html>

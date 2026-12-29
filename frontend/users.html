@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Users · TicketDesk</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header id="app-header"></header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">User Management</h1>
+          <p class="page-subtitle">Create agents, admins, or requesters and manage access</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="new-user-btn">+ Add User</button>
+      </div>
+
+      <div id="users-error" class="alert alert-error hidden" role="alert"></div>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">TicketDesk users</caption>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-body">
+              <tr><td colspan="6" class="empty-state">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="create-user-dialog" class="modal" aria-labelledby="create-user-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="create-user-title">Add User</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="create-user-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="create-user-error" class="alert alert-error hidden" role="alert"></div>
+        <form id="create-user-form" class="form-grid">
+          <div class="field">
+            <label for="user-fullname">Full Name</label>
+            <input id="user-fullname" name="full_name" class="input" required minlength="2" maxlength="120" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="user-username">Username</label>
+              <input id="user-username" name="username" class="input" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9._-]+" />
+            </div>
+            <div class="field">
+              <label for="user-role">Role</label>
+              <select id="user-role" name="role" class="select">
+                <option value="agent" selected>Agent</option>
+                <option value="requester">Requester</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="user-email">Email</label>
+            <input id="user-email" name="email" type="email" class="input" required />
+          </div>
+          <div class="field">
+            <label for="user-password">Temporary Password (min 8 chars)</label>
+            <input id="user-password" name="password" type="password" class="input" required minlength="8" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" id="create-user-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create User</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="/assets/app.js"></script>
+    <script src="/assets/users.js"></script>
+  </body>
+</html>

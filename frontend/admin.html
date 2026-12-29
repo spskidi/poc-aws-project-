@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard · TicketDesk</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header id="app-header"></header>
+
+    <main class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Support Dashboard</h1>
+          <p class="page-subtitle" id="dashboard-subtitle">Overview of your IT support queue</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="/tickets" class="btn">View All Tickets</a>
+          <button type="button" class="btn btn-primary" id="new-ticket-btn">+ New Ticket</button>
+        </div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Ticket summary metrics">
+        <article class="card kpi-card">
+          <div class="kpi-label">Total Tickets</div>
+          <div class="kpi-value" id="kpi-total">—</div>
+          <div class="kpi-foot">All visible tickets</div>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-label">Active Queue</div>
+          <div class="kpi-value" id="kpi-open">—</div>
+          <div class="kpi-foot">Open &amp; in progress</div>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-label">Unassigned Active</div>
+          <div class="kpi-value" id="kpi-unassigned">—</div>
+          <div class="kpi-foot">Waiting for an agent</div>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-label">Resolved / Closed</div>
+          <div class="kpi-value" id="kpi-resolved">—</div>
+          <div class="kpi-foot">Completed requests</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Ticket distributions">
+        <article class="card">
+          <div class="card-header"><h2 class="card-title">By Status</h2></div>
+          <div class="card-body"><div class="bar-list" id="status-bars"></div></div>
+        </article>
+        <article class="card">
+          <div class="card-header"><h2 class="card-title">By Priority</h2></div>
+          <div class="card-body"><div class="bar-list" id="priority-bars"></div></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Tickets</h2>
+          <a href="/tickets" class="btn btn-ghost btn-sm">Open queue →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Recent IT support tickets</caption>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Assignee</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tickets-body">
+              <tr><td colspan="6" class="empty-state">Loading tickets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="create-ticket-dialog" class="modal" aria-labelledby="create-ticket-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="create-ticket-title">Create Support Ticket</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="create-ticket-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="create-ticket-error" class="alert alert-error hidden" role="alert"></div>
+        <form id="create-ticket-form" class="form-grid">
+          <div class="field">
+            <label for="ticket-title">Title</label>
+            <input id="ticket-title" name="title" class="input" required minlength="3" maxlength="200" placeholder="Short summary of the issue" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="ticket-priority">Priority</label>
+              <select id="ticket-priority" name="priority" class="select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ticket-category">Category</label>
+              <select id="ticket-category" name="category" class="select">
+                <option value="hardware">Hardware</option>
+                <option value="software">Software</option>
+                <option value="network">Network</option>
+                <option value="access">Access</option>
+                <option value="other" selected>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ticket-description">Description</label>
+            <textarea id="ticket-description" name="description" class="textarea" required minlength="5" maxlength="10000" placeholder="Steps to reproduce, affected device or app, and urgency..."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" id="create-ticket-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Ticket</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="/assets/app.js"></script>
+    <script src="/assets/dashboard.js"></script>
+  </body>
+</html>
